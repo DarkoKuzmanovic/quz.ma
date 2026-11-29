@@ -8,7 +8,7 @@
 - **Content**: MDX for blog, Markdown for TIL and projects (Astro content collections with Zod schemas)
 - **Theme**: Catppuccin Mocha dark color palette
 - **Font**: JetBrains Mono (monospace throughout — terminal aesthetic)
-- **Deployment**: Cloudflare Pages (via Wrangler, static assets from `./dist`)
+- **Deployment**: Cloudflare Worker `quzma` via Workers Builds (static assets from `./dist`)
 - **Language**: TypeScript (strict mode, extends `astro/tsconfigs/strict`)
 - **Node**: >=22.12.0
 

@@ -19,11 +19,11 @@ const { name, description, stack, repo, url } = Astro.props;
     ) : (
       <span class="text-ctp-green">{name}</span>
     )}
-    <span class="text-xs text-ctp-overlay0">{stack.join(' · ')}</span>
+    <span class="text-xs text-ctp-overlay2">{stack.join(' · ')}</span>
   </div>
   <p class="text-sm text-ctp-subtext0 mt-1.5 max-w-xl">{description}</p>
   {url && (
-    <a href={url} class="inline-block mt-1.5 text-xs text-ctp-overlay1 hover:text-ctp-green transition-colors">
+    <a href={url} class="inline-block mt-1.5 text-xs text-ctp-overlay2 hover:text-ctp-green transition-colors">
       {url.replace('https://', '')} &rarr;
     </a>
   )}

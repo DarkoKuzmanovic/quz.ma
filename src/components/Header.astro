@@ -1,5 +1,5 @@
 ---
-import { GITHUB_URL } from '../consts';
+import { GITHUB_URL, X_URL } from '../consts';
 
 const navItems = [
   { label: 'WORK', href: '/projects' },
@@ -24,7 +24,7 @@ const currentPath = Astro.url.pathname;
               'transition-colors',
               currentPath.startsWith(href)
                 ? 'text-ctp-mauve'
-                : 'text-ctp-overlay1 hover:text-ctp-text',
+                : 'text-ctp-overlay2 hover:text-ctp-text',
             ]}
           >
             <span class="text-ctp-surface2">»</span> {label}
@@ -32,8 +32,13 @@ const currentPath = Astro.url.pathname;
         </li>
       ))}
       <li>
-        <a href={GITHUB_URL} class="text-ctp-overlay1 hover:text-ctp-text transition-colors">
+        <a href={GITHUB_URL} class="text-ctp-overlay2 hover:text-ctp-text transition-colors">
           <span class="text-ctp-surface2">»</span> GITHUB&nbsp;↗
+        </a>
+      </li>
+      <li>
+        <a href={X_URL} class="text-ctp-overlay2 hover:text-ctp-text transition-colors">
+          <span class="text-ctp-surface2">»</span> X&nbsp;↗
         </a>
       </li>
     </ul>

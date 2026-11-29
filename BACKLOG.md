@@ -68,7 +68,3 @@ Rules from the System board, to carry into the code:
 - Phone layouts for Projects, About and 404 (only Home has one).
 - A light theme (Catppuccin Latte).
 - Blog and TIL pages. The collections exist but are empty, and the design leaves writing out.
-
-## Check before shipping
-
-- **Fix the deploy docs.** The site is built by Cloudflare Workers Builds for the `quzma` Worker: that was the only check on PR #1, and no Pages check ran. README and `docs/cloudflare-pages-setup.md` still describe Cloudflare Pages, so correct them in the first redesign PR.

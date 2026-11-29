@@ -93,8 +93,7 @@ export function listing(p: Project): string[] {
 
 export const WORK = {
   name: 'Pitwall',
-  // shortcut: employer name left out because the build brief bars it site-wide; Darko may restore it from the content brief.
-  pitch: "The support desk I build at work, for a Dutch maker of sim-racing cockpits and gear. It's replacing Gorgias: tickets, an AI copilot for the support team, and a knowledge base.",
+  pitch: "The support desk I build for Sim-Lab, a Dutch maker of sim-racing cockpits and gear. It's replacing Gorgias: tickets, an AI copilot for the support team, and a knowledge base.",
   stack: 'Python · FastAPI · PostgreSQL · HTMX',
 };
 

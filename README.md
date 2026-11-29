@@ -2,7 +2,7 @@
 
 Personal website. Blog, TIL, and projects.
 
-Built with [Astro](https://astro.build), styled with [Catppuccin Mocha](https://catppuccin.com), deployed to [Cloudflare Pages](https://pages.cloudflare.com).
+Built with [Astro](https://astro.build), styled with [Catppuccin Mocha](https://catppuccin.com), deployed to a [Cloudflare Worker](https://developers.cloudflare.com/workers/static-assets/) with Workers Builds.
 
 ## Local Development
 
@@ -71,7 +71,7 @@ repo: "https://github.com/you/repo"
 
 ## Deployment
 
-Push to `main` → Cloudflare Pages auto-deploys.
+Push to `main` → Cloudflare Workers Builds runs `npm run build` and `npx wrangler deploy`. Other branches get a preview version only. Details: [docs/cloudflare-workers-builds.md](docs/cloudflare-workers-builds.md).
 
 ## License
 

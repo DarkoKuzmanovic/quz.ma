@@ -1,6 +1,6 @@
 # quz.ma
 
-Personal website for Darko Kuzmanovic, built with Astro v6 and deployed to Cloudflare Pages.
+Personal website for Darko Kuzmanovic, built with Astro v6 and deployed to the Cloudflare Worker `quzma` via Workers Builds (push to `main` deploys; see `docs/cloudflare-workers-builds.md`).
 
 ## Commands
 

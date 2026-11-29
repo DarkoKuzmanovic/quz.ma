@@ -24,10 +24,15 @@ const pageTitle = title === 'Home' ? SITE_TITLE : `${title} | quz.ma`;
     <meta property="og:type" content="website" />
     <meta property="og:url" content={Astro.url.href} />
     <meta property="og:site_name" content="quz.ma" />
+    <meta property="og:image" content="https://quz.ma/og.png" />
+    <meta property="og:image:alt" content="quz.ma — Darko Kuzmanovic" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@quzma" />
+    <meta name="twitter:creator" content="@quzma" />
     <meta name="theme-color" content="#1e1e2e" />
     <link rel="canonical" href={Astro.url.href} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <title>{pageTitle}</title>
   </head>

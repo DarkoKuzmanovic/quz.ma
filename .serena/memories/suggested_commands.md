@@ -7,7 +7,7 @@
 - `npm run check` — Run `astro check` (TypeScript + Astro diagnostics)
 
 ## Deployment
-- Deployed to Cloudflare Pages via Wrangler
+- Deployed to the Cloudflare Worker `quzma` via Workers Builds (push to `main`)
 - `wrangler.jsonc` configures static asset serving from `./dist`
 
 ## System Utilities

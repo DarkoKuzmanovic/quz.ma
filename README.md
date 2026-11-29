@@ -1,79 +1,35 @@
 # quz.ma
 
-Personal website. Blog, TIL, and projects.
+Personal website of Darko Kuzmanović: projects, a build log, about and uses.
 
-Built with [Astro](https://astro.build), styled with [Catppuccin Mocha](https://catppuccin.com), deployed to a [Cloudflare Worker](https://developers.cloudflare.com/workers/static-assets/) with Workers Builds.
+Built with [Astro](https://astro.build) in the G4 "Galaksija" look (newsprint paper mode plus a black screen mode), deployed to a [Cloudflare Worker](https://developers.cloudflare.com/workers/static-assets/) with Workers Builds.
 
-## Local Development
+## Local development
 
 ```bash
 npm install
-npm run dev
+npm run dev      # http://localhost:4321
+npm run check    # astro check
+npm test         # unit tests (src/lib/*.test.ts)
+npm run build    # static output in dist/
 ```
 
-Open [http://localhost:4321](http://localhost:4321).
+## Where things live
 
-## Build
-
-```bash
-npm run build
-```
-
-Static output goes to `dist/`.
-
-## Configuration
-
-Site-wide constants live in `src/consts.ts`:
-
-- `PROMPT_PREFIX` — the terminal prompt character used across all pages (default: `>`)
-
-## Writing Content
-
-### Blog Post
-
-Create `src/content/blog/your-slug.mdx`:
-
-```yaml
----
-title: "Your Title"
-date: 2026-01-01
-description: "Short description."
-tags: ["tag1", "tag2"]
-draft: false
----
-```
-
-### TIL Entry
-
-Create `src/content/til/your-slug.md`:
-
-```yaml
----
-title: "What you learned"
-date: 2026-01-01
-tags: ["topic"]
----
-```
-
-### Project
-
-Create `src/content/projects/your-slug.md`:
-
-```yaml
----
-name: "Project Name"
-description: "One-liner"
-stack: ["Tech1", "Tech2"]
-url: "https://example.com"
-repo: "https://github.com/you/repo"
----
-```
+- `src/data/projects.ts`: every project, in LIST order. Line numbers (10, 20, …) follow the order. Featured projects get a page at `/projects/<slug>/`.
+- `src/content/log/*.md`: build-log posts. Frontmatter: `title`, `date`, `description`, `ai` (a plain line saying how much AI was involved; shown on the post), `draft`.
+- `src/lib/signals.ts`: the two GitHub signals on home (last deploy, public commits in the last 7 days), read from GitHub's public API at build time. A failed fetch hides the signal; the build never fails on it.
+- `src/styles/global.css`: all styles and the paper / screen colour tokens.
+- `public/og.png`: the 1200×630 share card.
 
 ## Deployment
 
 Push to `main` → Cloudflare Workers Builds runs `npm run build` and `npx wrangler deploy`. Other branches get a preview version only. Details: [docs/cloudflare-workers-builds.md](docs/cloudflare-workers-builds.md).
 
+The signals refresh once a day through `.github/workflows/daily-rebuild.yml`, which calls a Workers Builds deploy hook. It does nothing until the repo secret `CF_DEPLOY_HOOK_URL` is set.
+
 ## License
 
 - Code: [MIT](LICENSE-CODE)
 - Content: [CC BY 4.0](LICENSE-CONTENT)
+- Fonts: IBM Plex Sans and Departure Mono, both SIL Open Font License 1.1 (`public/fonts/`)

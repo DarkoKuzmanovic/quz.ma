@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { fmtDate } from '../../lib/signals';
+
+const posts = (await getCollection('log', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+---
+
+<BaseLayout title="Build log" description="Notes on what changed on quz.ma and in my public repos." active="build log">
+  <div class="log-list wrap">
+    <div class="sec-head" style="margin-bottom:18px">
+      <h2 style="font-size:48px;line-height:54px">Build log</h2>
+      <p>Notes on what changed here, drafted from my public commits. Each post says how much AI was involved. Nothing goes up until I merge it.</p>
+    </div>
+    <ul class="posts">
+      {posts.map((p) => (
+        <li>
+          <time class="date" datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time>
+          <a href={`/log/${p.id}/`}>{p.data.title}</a>
+          <p class="muted">{p.data.description}</p>
+        </li>
+      ))}
+    </ul>
+    <p style="margin-top:18px"><a class="lbtn" href="/log/rss.xml">RSS feed</a></p>
+  </div>
+</BaseLayout>

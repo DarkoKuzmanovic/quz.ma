@@ -1,0 +1,29 @@
+---
+// Block letters: 5x7 cells per glyph, each cell a Galaksija 2x3 sub-block. Rows are <g> so the boot can paint them in turn.
+const GLYPHS: Record<string, string[]> = {
+  Q: ['.###.', '#...#', '#...#', '#...#', '#.#.#', '#..#.', '.##.#'],
+  U: ['#...#', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'],
+  Z: ['#####', '....#', '...#.', '..#..', '.#...', '#....', '#####'],
+  M: ['#...#', '##.##', '#.#.#', '#.#.#', '#...#', '#...#', '#...#'],
+  A: ['.###.', '#...#', '#...#', '#####', '#...#', '#...#', '#...#'],
+  '.': ['..', '..', '..', '..', '..', '##', '##'],
+  '4': ['...#.', '..##.', '.#.#.', '#..#.', '#####', '...#.', '...#.'],
+  '0': ['.###.', '#...#', '#..##', '#.#.#', '##..#', '#...#', '.###.'],
+};
+interface Props { word: string; label: string; max?: number }
+const { word, label, max } = Astro.props;
+const P = 8; // cell size in viewBox units; gap = P/8
+const cols = [...word].reduce((n, c) => n + GLYPHS[c][0].length + 1, -1);
+const rows = Array.from({ length: 7 }, (_, r) => {
+  const cells: [number, number][] = [];
+  let x0 = 0;
+  for (const c of word) {
+    [...GLYPHS[c][r]].forEach((ch, k) => ch === '#' && cells.push([x0 + k, r]));
+    x0 += GLYPHS[c][0].length + 1;
+  }
+  return cells;
+});
+---
+<svg class="blocks" viewBox={`0 0 ${cols * P} ${7 * P}`} role="img" aria-label={label} fill="currentColor" style={max ? `max-width:${max}px` : undefined}>
+  {rows.map((cells, i) => <g style={`--i:${i}`}>{cells.map(([x, y]) => <rect x={x * P} y={y * P} width={P - 1} height={P - 1} />)}</g>)}
+</svg>

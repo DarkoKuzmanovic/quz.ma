@@ -1,0 +1,11 @@
+---
+import { WORK } from '../data/projects';
+// Text only on purpose: no link, no screenshot, no numbers.
+---
+<section class="work" aria-label="At work">
+  <div class="work-top"><span>At work</span><span class="tag">case study · work · no code link</span></div>
+  <div class="work-body">
+    <h3>{WORK.name}</h3>
+    <div><p>{WORK.pitch}</p><p class="stack">{WORK.stack}</p></div>
+  </div>
+</section>

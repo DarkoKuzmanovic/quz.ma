@@ -1,0 +1,19 @@
+---
+import { listing, type Project } from '../data/projects';
+interface Props { p: Project; screen?: boolean }
+const { p, screen = false } = Astro.props;
+const lines = listing(p);
+---
+{screen ? (
+  <div class="bezel"><div class="screen" aria-label={`${p.name} as a type-in listing`}>
+    {lines.map((l) => <div>{l}</div>)}
+    <div>RUN<span class="cursor blink"></span></div>
+  </div></div>
+) : (
+  <div class="listing" aria-hidden="true">
+    {lines.map((l) => <div class="dk">{l}</div>)}
+    <div class="ph">10 REM {p.stack.toUpperCase().replaceAll(' · ', ', ')}</div>
+    <div class="dk">RUN<span class="cursor blink"></span></div>
+    <div class="ph">20 RUN<span class="cursor blink"></span></div>
+  </div>
+)}

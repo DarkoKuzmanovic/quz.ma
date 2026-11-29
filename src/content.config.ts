@@ -2,35 +2,16 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-const blog = defineCollection({
-  loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
+// Build log: one post per file. `ai` is shown on the post as a plain line saying how much AI was involved.
+const log = defineCollection({
+  loader: glob({ base: './src/content/log', pattern: '**/*.md' }),
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
     description: z.string(),
-    tags: z.array(z.string()).default([]),
+    ai: z.string().min(10),
     draft: z.boolean().default(false),
   }),
 });
 
-const til = defineCollection({
-  loader: glob({ base: './src/content/til', pattern: '**/*.{md,mdx}' }),
-  schema: z.object({
-    title: z.string(),
-    date: z.coerce.date(),
-    tags: z.array(z.string()).default([]),
-  }),
-});
-
-const projects = defineCollection({
-  loader: glob({ base: './src/content/projects', pattern: '**/*.{md,mdx}' }),
-  schema: z.object({
-    name: z.string(),
-    description: z.string(),
-    stack: z.array(z.string()),
-    url: z.string().optional(),
-    repo: z.string().optional(),
-  }),
-});
-
-export const collections = { blog, til, projects };
+export const collections = { log };

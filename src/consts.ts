@@ -1,22 +1,11 @@
 export const PROMPT_PREFIX = ">";
 
-export const SITE_TITLE = "Darko Kuzmanovic — tools, agents, and experiments";
+export const SITE_TITLE = "Darko Kuzmanović: tools for coding agents and terminals";
 export const SITE_DESCRIPTION =
-  "Personal website of Darko Kuzmanovic, building coding-agent tools, terminal utilities, and small software projects.";
+  "Late-night tinkerer building tools for coding agents, terminals, and the occasional small app.";
+export const INTRO = SITE_DESCRIPTION;
+export const NOW = "Now: running a small team of coding-agent bots in Orca.";
 
 export const GITHUB_URL = "https://github.com/DarkoKuzmanovic";
 export const X_URL = "https://x.com/quzma";
-
-/**
- * Homepage "Selected work" entries, in display order.
- * Ids refer to entries in the projects content collection.
- */
-export const SELECTED_PROJECTS = [
-  "kuota",
-  "herdr-mods",
-  "tern-herd",
-  "pi-hud",
-  "pi-subagents",
-  "jelementi",
-  "ponytail",
-];
+export const KODIKROJ_URL = "https://kodikroj.rs";

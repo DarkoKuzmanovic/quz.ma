@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Mark from '../../components/Mark.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import WorkBox from '../../components/WorkBox.astro';
+import { PROJECTS, STATUS, type Status } from '../../data/projects';
+
+// Highlight the picked LIST line with CSS only: one :has() rule per line, plus line 10 when no line is picked.
+const pickCss = PROJECTS.map((p) => `.split:has(#line-${p.line}:target) a[href="#line-${p.line}"]`)
+  .concat('.split:not(:has(.pick:target)) a[href="#line-10"]')
+  .join(',') + '{background:var(--phos);color:var(--screen)}' +
+  PROJECTS.map((p) => `.split:has(#line-${p.line}:target) a[href="#line-${p.line}"] .st`).concat('.split:not(:has(.pick:target)) a[href="#line-10"] .st').join(',') + '{color:var(--screen)}';
+---
+
+<BaseLayout title="Projects" description="Every project as one numbered line: what it is, whether it runs, and where to try it." active="projects">
+  <style set:html={pickCss}></style>
+  <div class="page-intro wrap">
+    <div>
+      <h1>Program directory</h1>
+      <p class="desk-only">Every project as one numbered line. Pick a line to see its card.</p>
+      <p class="phone-only">Tap a line: its card opens under the list.</p>
+    </div>
+    <div class="legend">{(Object.keys(STATUS) as Status[]).filter((s) => s !== 'mkt').map((s) => <span><Mark status={s} /></span>)}</div>
+  </div>
+  <div class="split wrap">
+    <nav class="list" id="list" aria-label="Program list">
+      <div class="bezel"><div class="screen">
+        <div>&gt;LIST</div>
+        <ol>
+          {PROJECTS.map((p) => (
+            <li><a href={`#line-${p.line}`}><span>{p.line}</span><span>{p.name.toUpperCase()}</span>
+              <span class="st"><Mark status={p.status} upper /></span><span class="stm"><Mark status={p.status} text={false} /></span></a></li>
+          ))}
+        </ol>
+        <div aria-hidden="true">&gt;<span class="cursor blink"></span></div>
+      </div></div>
+    </nav>
+    <div class="pane">
+      {PROJECTS.map((p, i) => {
+        const next = PROJECTS[i + 1];
+        return (
+          <section class="pick" id={`line-${p.line}`} aria-label={`Line ${p.line}: ${p.name}`}>
+            <h2>Line {p.line}, picked</h2>
+            <ProjectCard p={p} num />
+            <div class="btns">
+              {p.tier === 'featured' && <a class="btn primary" href={`/projects/${p.slug}/`}>Open the {p.name} page</a>}
+              {next && <a class="lbtn" href={`#line-${next.line}`}>Next: {next.line} {next.name}</a>}
+            </div>
+            <a class="lbtn back" href="#list">^ Back to the list</a>
+          </section>
+        );
+      })}
+    </div>
+  </div>
+  <div class="wrap" style="padding-bottom:48px">
+    <div class="rule3" style="margin-bottom:18px"></div>
+    <WorkBox />
+  </div>
+</BaseLayout>

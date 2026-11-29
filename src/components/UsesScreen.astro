@@ -1,0 +1,9 @@
+---
+import { USES } from '../data/projects';
+---
+<div class="bezel sm"><div class="screen sm">
+  <div>&gt;LIST USES</div>
+  <dl style="margin-top:10px">
+    {USES.map(([k, v]) => <div class="uses-row"><dt class="dim">{k}</dt><dd>{v}</dd></div>)}
+  </dl>
+</div></div>

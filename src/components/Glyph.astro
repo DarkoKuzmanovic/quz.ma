@@ -1,0 +1,5 @@
+---
+// The small "computer" glyph next to READY, after the Galaksija boot screen.
+const px = [[0,0],[1,0],[2,0],[3,0],[4,0],[0,1],[4,1],[0,2],[2,2],[4,2],[0,3],[4,3],[0,4],[1,4],[2,4],[3,4],[4,4]];
+---
+<svg class="glyph" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor">{px.map(([x, y]) => <rect x={x * 4} y={y * 4} width="3" height="3" />)}</svg>

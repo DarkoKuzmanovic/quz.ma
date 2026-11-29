@@ -1,15 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Blocks from '../components/Blocks.astro';
+import Glyph from '../components/Glyph.astro';
 ---
 
-<BaseLayout title="404">
-  <div class="flex flex-col items-center justify-center py-20 text-center">
-    <h1 class="text-[44px] leading-none text-ctp-red mb-6">404</h1>
-    <p class="text-ctp-overlay2 mb-6 text-sm">
-      <span class="text-ctp-red">░ FILE NOT FOUND</span>
-    </p>
-    <a href="/" class="text-xs text-ctp-green hover:text-ctp-mauve transition-colors">
-      &larr; RETURN HOME
-    </a>
+<BaseLayout title="Page not found">
+  <div class="err wrap">
+    <div class="bezel boot"><div class="screen">
+      <div><Glyph />READY</div>
+      <div>&gt;RUN "THIS PAGE"</div>
+      <Blocks word="404" label="404" max={420} />
+      <h1 class="big">?SYNTAX ERROR</h1>
+      <p class="dim">THERE IS NO PAGE AT THIS ADDRESS. TRY ONE OF THESE:</p>
+      <div class="btns" style="margin:16px 0 8px">
+        <a class="sbtn primary" href="/">GOTO 10 (home)</a>
+        <a class="sbtn" href="/projects/">LIST (projects)</a>
+      </div>
+      <div aria-hidden="true">&gt;<span class="cursor blink"></span></div>
+    </div></div>
   </div>
 </BaseLayout>

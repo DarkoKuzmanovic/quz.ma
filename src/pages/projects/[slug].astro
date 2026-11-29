@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Listing from '../../components/Listing.astro';
+import Mark from '../../components/Mark.astro';
+import { FEATURED, LAST_LINE, STATUS, type Project } from '../../data/projects';
+
+export function getStaticPaths() {
+  return FEATURED.map((p, i) => ({ params: { slug: p.slug }, props: { p, next: FEATURED[i + 1] } }));
+}
+const { p, next } = Astro.props as { p: Project; next?: Project };
+const shot = p.slug === 'kuota';
+---
+
+<BaseLayout title={p.name} description={p.pitch} active="projects">
+  <div class="crumb wrap">
+    <a class="lbtn" href={`/projects/#line-${p.line}`}>&lt; Back to LIST</a>
+    <span>Line {p.line} of {LAST_LINE} · /projects/{p.slug}/</span>
+  </div>
+  <section class="p-hero wrap">
+    <div class="l">
+      <span class="status"><Mark status={p.status} /></span>
+      <h1>{p.name}</h1>
+      <p class="pitch">{p.pitch}</p>
+      <div class="btns">{p.links.map((l, i) => <a class:list={['btn', { primary: i === 0 }]} href={l.url}>{l.label}</a>)}</div>
+    </div>
+    <Listing p={p} screen />
+  </section>
+  <div class="wrap"><div class="rule6"></div></div>
+  <section class="facts wrap" aria-label="Facts">
+    {p.does && <div class="box"><h2 class="box-title">What it does</h2><p>{p.does}</p></div>}
+    <div class="box"><h2 class="box-title">Status</h2><p><Mark status={p.status} text={false} />{STATUS[p.status]}.</p>{p.note && <p>{p.note}</p>}</div>
+    <div class="box"><h2 class="box-title">Stack</h2>{p.stack.split(' · ').map((s) => <p>{s}</p>)}</div>
+    <div class="box"><h2 class="box-title">Links</h2><div class="btns">{p.links.map((l) => <a class="lbtn" href={l.url}>{l.label}</a>)}</div></div>
+  </section>
+  {shot && (
+    <section class="wrap" aria-label="Screenshot">
+      <figure class="shot">
+        <img src="/kuota-app.webp" width="396" height="620" loading="lazy" decoding="async"
+          alt="Kuota's overview: one usage bar per AI plan, with how much is used and when it resets." />
+        <figcaption>
+          <h2>The widget, opened from the panel</h2>
+          <p class="muted">Screenshot from the Kuota repo's README. It shows sample usage, not my real plans.</p>
+        </figcaption>
+      </figure>
+    </section>
+  )}
+  <nav class="next wrap" aria-label="More programs">
+    <a class="lbtn" href="/projects/">&lt; LIST</a>
+    {next && <a class="lbtn" href={`/projects/${next.slug}/`}>Next program: {next.line} {next.name} &gt;</a>}
+  </nav>
+</BaseLayout>

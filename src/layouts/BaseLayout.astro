@@ -7,9 +7,10 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 interface Props {
   title: string;
   description?: string;
+  active?: string;
 }
 
-const { title, description = SITE_DESCRIPTION } = Astro.props;
+const { title, description = SITE_DESCRIPTION, active } = Astro.props;
 const pageTitle = title === 'Home' ? SITE_TITLE : `${title} | quz.ma`;
 ---
 
@@ -25,20 +26,46 @@ const pageTitle = title === 'Home' ? SITE_TITLE : `${title} | quz.ma`;
     <meta property="og:url" content={Astro.url.href} />
     <meta property="og:site_name" content="quz.ma" />
     <meta property="og:image" content="https://quz.ma/og.png" />
-    <meta property="og:image:alt" content="quz.ma — Darko Kuzmanovic" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="quz.ma: Darko Kuzmanović, late-night tinkerer building tools for coding agents" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@quzma" />
     <meta name="twitter:creator" content="@quzma" />
-    <meta name="theme-color" content="#1e1e2e" />
+    <meta name="theme-color" content="#e9e5da" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href={Astro.url.href} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="quz.ma build log" href="/log/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href="/fonts/IBMPlexSans-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <title>{pageTitle}</title>
+    <script is:inline>
+      // paper/screen toggle: the site's only script. With JS off it stays hidden and the system setting rules.
+      (() => {
+        const d = document.documentElement;
+        try { const m = localStorage.getItem('mode'); if (m) d.dataset.mode = m; } catch {}
+        addEventListener('DOMContentLoaded', () => {
+          const cur = () => d.dataset.mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'screen' : 'paper');
+          const sync = () => document.querySelectorAll('[data-set-mode]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.setMode === cur()));
+          document.querySelectorAll('.mode').forEach((t) => (t.hidden = false));
+          sync();
+          document.addEventListener('click', (e) => {
+            const b = e.target.closest('[data-set-mode]');
+            if (!b) return;
+            d.dataset.mode = b.dataset.setMode;
+            try { localStorage.setItem('mode', d.dataset.mode); } catch {}
+            sync();
+          });
+        });
+      })();
+    </script>
   </head>
-  <body class="bg-ctp-base text-ctp-text min-h-screen flex flex-col font-mono leading-[1.7]">
-    <Header />
-    <main class="flex-1 max-w-3xl mx-auto px-4 py-8 w-full">
+  <body>
+    <Header active={active} />
+    <main id="main">
       <slot />
     </main>
     <Footer />

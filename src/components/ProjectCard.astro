@@ -1,0 +1,36 @@
+---
+import Listing from './Listing.astro';
+import Mark from './Mark.astro';
+import type { Project } from '../data/projects';
+interface Props { p: Project; wide?: boolean; num?: boolean; headingLevel?: 'h2' | 'h3' }
+const { p, wide = false, num = false } = Astro.props;
+const page = p.tier === 'featured' ? `/projects/${p.slug}/` : null;
+const pi = p.slug === 'pi-extensions';
+---
+<article class:list={['card', { wide }]}>
+  <div class="card-head">
+    <h3>{num && <span class="num">{p.line}</span>}{page ? <a href={page}>{p.name}</a> : p.name}</h3>
+    <span class="st"><Mark status={p.status} /></span>
+  </div>
+  <div class="card-body">
+    {wide ? (
+      <>
+        <div class="text">
+          <p class="pitch">{p.pitch}</p>
+          {p.note && <p class="note">{p.note}</p>}
+          <div class="btns">{p.links.map((l, i) => <a class:list={['btn', { primary: i === 0 }]} href={l.url}>{l.label}</a>)}</div>
+        </div>
+        <Listing p={p} />
+      </>
+    ) : (
+      <>
+        <p class="pitch">{p.pitch}</p>
+        {p.note && <p class="note">{p.note}</p>}
+        <Listing p={p} />
+        {p.links.length > 0 && (
+          <div class="btns">{p.links.map((l, i) => <a class:list={['btn', { primary: i === 0 && !pi }]} href={l.url}>{l.label}</a>)}</div>
+        )}
+      </>
+    )}
+  </div>
+</article>

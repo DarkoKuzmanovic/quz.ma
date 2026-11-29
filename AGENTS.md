@@ -6,30 +6,34 @@ Personal website for Darko Kuzmanovic, built with Astro v6 and deployed to the C
 
 - `npm run dev` — Start development server
 - `npm run build` — Production build
+- `npm run check` — Type and template check
+- `npm test` — Unit tests (`src/lib/*.test.ts`, node's built-in runner)
 - `npm run preview` — Preview production build locally
 
 ## Architecture
 
 ```
 src/
-├── components/    # Reusable Astro components
-├── content/       # Content collections (blog, til, projects)
-├── layouts/       # BaseLayout + BlogPostLayout
-├── pages/         # File-based routing
-└── styles/        # Tailwind v4 CSS-first config + Catppuccin theme
+├── components/    # Header, Footer, ProjectCard, Listing, Blocks (block letters), Mark (status marks), …
+├── content/log/   # Build-log posts (Markdown)
+├── data/          # projects.ts: every project, in LIST order
+├── layouts/       # BaseLayout
+├── lib/           # signals.ts: GitHub signals read at build time
+├── pages/         # /, /projects/, /projects/<slug>/, /about/, /log/, /log/rss.xml, 404
+└── styles/        # global.css: all styles, paper/screen tokens
 ```
 
-- **Content collections** with Zod schemas in `content.config.ts`
-- **Tailwind v4** via Vite plugin (CSS-first, no JS config)
-- **Catppuccin Mocha** color palette throughout
-- **Departure Mono** pixel font, terminal aesthetic
+- **G4 "Galaksija" design**: newsprint paper mode, plus screen mode that follows `prefers-color-scheme` and a toggle that stores the choice in `localStorage`. That toggle is the only site JavaScript.
+- **Fonts**: IBM Plex Sans (headings, body) and Departure Mono (mono), self-hosted woff2 with Latin Extended.
+- **Tailwind v4** via Vite plugin, used for its reset only; components use plain classes in `global.css`.
+- **Projects index**: CSS `:target` split preview, no JavaScript.
 
 ## Conventions
 
-- Terminal aesthetic: prompt prefixes, monospace, dark theme
-- `PROMPT_PREFIX` const in `src/consts.ts` controls the terminal prompt character site-wide
-- Catppuccin color tokens: `ctp-base`, `ctp-mauve`, `ctp-green`, etc.
-- Content types: blog (MDX), TIL (MD), projects (MD with status enum)
-- Draft support via `draft: true` in blog frontmatter
+- `PROMPT_PREFIX` const in `src/consts.ts` controls the prompt character in the `>quz.ma_` logo
+- Colour tokens are CSS variables (`--paper`, `--ink`, `--blue`, …); screen mode swaps them in one place
+- Every build-log post needs the `ai` frontmatter line saying how much AI was involved
+- Never on the site: private repo links or addresses, hostnames, IPs, keys. The Pitwall "At work" box (text only: no link, screenshot or numbers) may name Sim-Lab; nothing else about Sim-Lab goes on the site
+- Grey text at 4.5:1 or better; keep the visible focus ring
 
 ## Lessons Learned

@@ -1,46 +1,33 @@
 ---
-import { GITHUB_URL, X_URL } from '../consts';
-
-const navItems = [
-  { label: 'WORK', href: '/projects' },
-  { label: 'ABOUT', href: '/about' },
+import { GITHUB_URL, PROMPT_PREFIX, X_URL } from '../consts';
+interface Props { active?: string }
+const { active } = Astro.props;
+const NAV = [
+  { label: 'projects', href: '/projects/' },
+  { label: 'build log', href: '/log/' },
+  { label: 'uses', href: '/about/#uses' },
+  { label: 'about', href: '/about/' },
 ];
-
-const currentPath = Astro.url.pathname;
 ---
-
-<header class="border-b border-ctp-surface0">
-  <nav class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
-    <a href="/" class="text-ctp-green hover:text-ctp-mauve transition-colors tracking-wider">
-      QUZ.MA
-    </a>
-
-    <ul class="flex gap-5 text-xs uppercase tracking-wider">
-      {navItems.map(({ label, href }) => (
-        <li>
-          <a
-            href={href}
-            class:list={[
-              'transition-colors',
-              currentPath.startsWith(href)
-                ? 'text-ctp-mauve'
-                : 'text-ctp-overlay2 hover:text-ctp-text',
-            ]}
-          >
-            <span class="text-ctp-surface2">»</span> {label}
-          </a>
-        </li>
-      ))}
-      <li>
-        <a href={GITHUB_URL} class="text-ctp-overlay2 hover:text-ctp-text transition-colors">
-          <span class="text-ctp-surface2">»</span> GITHUB&nbsp;↗
-        </a>
-      </li>
-      <li>
-        <a href={X_URL} class="text-ctp-overlay2 hover:text-ctp-text transition-colors">
-          <span class="text-ctp-surface2">»</span> X&nbsp;↗
-        </a>
-      </li>
-    </ul>
-  </nav>
+<header class="mast wrap">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="mast-row">
+    <a class="logo" href="/" aria-label="quz.ma, home">{PROMPT_PREFIX}quz.ma<span class="cursor blink"></span></a>
+    {[false, true].map((phone) => {
+      const nav = (
+        <nav class="nav" aria-label="Site">
+          {NAV.map((n) => <a href={n.href} aria-current={n.label === active ? 'page' : undefined}>{n.label}</a>)}
+          <span class="div" aria-hidden="true"></span>
+          <a class="out" href={X_URL}>X ↗</a>
+          <a class="out" href={GITHUB_URL}>GitHub ↗</a>
+          <div class="mode" role="group" aria-label="Colour mode" hidden>
+            <button type="button" data-set-mode="paper">paper</button>
+            <button type="button" data-set-mode="screen">screen</button>
+          </div>
+        </nav>
+      );
+      return phone ? <details class="menu"><summary>menu</summary>{nav}</details> : nav;
+    })}
+  </div>
+  <div class="cells" aria-hidden="true"></div>
 </header>

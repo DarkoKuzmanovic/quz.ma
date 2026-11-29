@@ -1,11 +1,11 @@
 import { defineConfig } from 'astro/config';
-import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://quz.ma',
-  integrations: [mdx(), sitemap()],
+  integrations: [sitemap()],
+  markdown: { syntaxHighlight: false }, // code blocks use the site's own screen style
   vite: {
     plugins: [tailwindcss()],
   },

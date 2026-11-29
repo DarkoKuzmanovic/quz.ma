@@ -1,51 +1,35 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import UsesScreen from '../components/UsesScreen.astro';
+import { GITHUB_URL, INTRO, KODIKROJ_URL, NOW, X_URL } from '../consts';
 ---
 
-<BaseLayout
-  title="About"
-  description="About Darko Kuzmanovic — builder of coding-agent tools, terminal utilities, and small software projects."
->
-  <h1 class="text-lg text-ctp-mauve mb-6">
-    ░&nbsp; ABOUT
-  </h1>
-
-  <div class="space-y-4 text-sm text-ctp-subtext0 max-w-xl">
-    <p>
-      I am Darko Kuzmanovic. I build software — mostly late at night, mostly
-      for myself, my work, or small communities. Recently that has meant
-      tooling for coding agents: mods and extensions for Herdr and Pi, plus
-      Shopify, Odoo and internal tools at work, and the occasional small app.
-    </p>
-    <p>
-      Most of what I built over the years stayed private. More of it is public
-      now, and this site is where I collect the work and write down what I
-      learn along the way.
-    </p>
+<BaseLayout title="About and uses" active="about">
+  <div class="about wrap">
+    <div class="l">
+      <p class="mono muted" style="font-size:22px">About</p>
+      <h1>{INTRO}</h1>
+      <p style="font-size:19px">I also run Kod i kroj, a small web studio, with my wife Jelena.</p>
+      <p class="now">{NOW}</p>
+      <h3>Elsewhere</h3>
+      <div class="btns">
+        <a class="lbtn" href={X_URL}>x.com/quzma</a>
+        <a class="lbtn" href={GITHUB_URL}>github.com/DarkoKuzmanovic</a>
+        <a class="lbtn" href={KODIKROJ_URL} hreflang="sr">kodikroj.rs (Serbian)</a>
+      </div>
+      <div class="box">
+        <h2 class="box-title">This site</h2>
+        <p>Static Astro pages on a Cloudflare Worker. The one script is the paper / screen switch, and it only remembers your choice in this browser.</p>
+      </div>
+    </div>
+    <section id="uses" aria-labelledby="h-uses">
+      <h2 id="h-uses">Uses</h2>
+      <UsesScreen />
+      <div class="bezel sm"><div class="screen sm">
+        <div class="sig-row"><span>&gt;PRINT SESSIONS</span><span class="tag">planned</span></div>
+        <div>ABOUT 600 PI AND OMP SESSIONS THIS WEEK</div>
+        <div class="dim" style="font-size:15px">SOURCE: RON, 29 NOV 2026. THE SITE CANNOT COUNT THIS YET.</div>
+      </div></div>
+    </section>
   </div>
-
-  <h2 class="text-sm text-ctp-mauve mt-10 mb-4">
-    ░&nbsp; THIS SITE
-  </h2>
-  <p class="text-sm text-ctp-subtext0 max-w-xl">
-    A deliberately small static site, built with Astro and set in Departure
-    Mono over Catppuccin Mocha. The source is on
-    <a
-      href="https://github.com/DarkoKuzmanovic/quz.ma"
-      class="text-ctp-green hover:text-ctp-mauve transition-colors"
-    >GitHub</a>.
-  </p>
-
-  <h2 class="text-sm text-ctp-mauve mt-10 mb-4">
-    ░&nbsp; SETUP
-  </h2>
-  <ul class="text-sm text-ctp-subtext0 max-w-xl space-y-2">
-    <li><span class="text-ctp-overlay2">Agents —</span> Orca for a team of agents, Hermes Agent, Pi, plus Claude Code, Codex and OpenCode</li>
-    <li><span class="text-ctp-overlay2">Workspace —</span> Herdr</li>
-    <li><span class="text-ctp-overlay2">Terminal —</span> kitty, Konsole, zsh</li>
-    <li><span class="text-ctp-overlay2">Self-hosted —</span> Muninn (my hub for agent reports and open loops), Honcho for agent memory, Syncthing</li>
-    <li><span class="text-ctp-overlay2">Notes —</span> Obsidian</li>
-    <li><span class="text-ctp-overlay2">OS —</span> EndeavourOS with KDE Plasma 6 on Wayland</li>
-    <li><span class="text-ctp-overlay2">Machine —</span> Ryzen 5 3600, RX 580, 32 GB RAM</li>
-  </ul>
 </BaseLayout>

@@ -1,24 +1,17 @@
 ---
-const year = new Date().getFullYear();
+import Glyph from './Glyph.astro';
+import { GITHUB_URL, KODIKROJ_URL, X_URL } from '../consts';
 ---
-
-<footer class="mt-16">
-  <div class="max-w-3xl mx-auto px-4 text-xs text-ctp-overlay2">
-    <div class="flex items-center mb-4 text-ctp-surface1" aria-hidden="true">
-      <span class="shrink-0">╟</span>
-      <span class="flex-1 overflow-hidden whitespace-nowrap leading-none">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</span>
-      <span class="shrink-0 px-2 text-ctp-overlay0">◈</span>
-      <span class="flex-1 overflow-hidden whitespace-nowrap leading-none">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</span>
-      <span class="shrink-0">╢</span>
-    </div>
-    <div class="pb-6 flex flex-col sm:flex-row items-center justify-between gap-2">
-      <span>&copy; {year} QUZ.MA &middot; Code: MIT &middot; Content: CC BY 4.0</span>
-      <a
-        href="https://github.com/DarkoKuzmanovic/quz.ma"
-        class="text-ctp-overlay2 hover:text-ctp-green transition-colors"
-      >
-        &gt; SOURCE
-      </a>
-    </div>
+<footer>
+  <div class="wrap">
+    <nav class="links" aria-label="Elsewhere">
+      <a href={X_URL}>x.com/quzma</a>
+      <a href={GITHUB_URL}>github.com/DarkoKuzmanovic</a>
+      <a href={KODIKROJ_URL} hreflang="sr">kodikroj.rs (Kod i kroj, Serbian)</a>
+      <a href="/log/rss.xml">RSS</a>
+    </nav>
+    <div><Glyph />READY</div>
+    <div aria-hidden="true">&gt;<span class="cursor blink"></span></div>
+    <p class="credit">Galaksija look, after Voja Antonić's 1983 computer.</p>
   </div>
 </footer>

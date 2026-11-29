@@ -1,0 +1,7 @@
+---
+import { STATUS, type Status } from '../data/projects';
+interface Props { status: Status; text?: boolean; upper?: boolean }
+const { status, text = true, upper = false } = Astro.props;
+const label = STATUS[status];
+---
+<span class={`mk mk-${status}`} aria-hidden={text ? 'true' : undefined} role={text ? undefined : 'img'} aria-label={text ? undefined : label}></span>{text && (upper ? label.toUpperCase() : label)}

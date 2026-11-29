@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+import { fmtDate } from '../../lib/signals';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('log', (p) => !p.data.draft)).sort((a, b) => +a.data.date - +b.data.date);
+  return posts.map((post, i) => ({ params: { id: post.id }, props: { post, next: posts[i + 1] } }));
+}
+const { post, next } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description} active="build log">
+  <div class="post wrap">
+    <article>
+      <p class="mono muted">Build log · <time datetime={post.data.date.toISOString()}>{fmtDate(post.data.date)}</time></p>
+      <h1>{post.data.title}</h1>
+      <p class="byline">{post.data.ai}</p>
+      <div class="prose"><Content /></div>
+      <nav class="btns" style="justify-content:space-between" aria-label="Posts">
+        <a class="lbtn" href="/log/">&lt; All build-log posts</a>
+        {next && <a class="lbtn" href={`/log/${next.id}/`}>Next post &gt;</a>}
+      </nav>
+    </article>
+    <aside class="side" aria-labelledby="h-how">
+      <h2 id="h-how">How a post gets here</h2>
+      <div class="bezel sm"><div class="screen sm">
+        <div>10 READ THE PUBLIC COMMITS</div>
+        <div>20 AN AGENT DRAFTS A POST</div>
+        <div>30 IT OPENS A PULL REQUEST</div>
+        <div>40 DARKO EDITS AND MERGES</div>
+        <div>50 MAIN DEPLOYS THE SITE</div>
+      </div></div>
+      <p class="muted" style="font-size:16px">Nothing goes up without my merge. Line 50 is how the site deploys today: a push to main builds it on Cloudflare.</p>
+    </aside>
+  </div>
+</BaseLayout>
